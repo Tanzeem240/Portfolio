@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanzeem Shaikh // Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #030712;
+  --dark2: #0a0f1e;
+  --dark3: #0d1529;
+  --panel: #0f172a;
+  --blue: #3b82f6;
+  --blue2: #60a5fa;
+  --electric: #00d4ff;
+  --electric2: rgba(0,212,255,0.15);
+  --electric3: rgba(0,212,255,0.06);
+  --light: #f8fafc;
+  --light2: #e2e8f0;
+  --muted: #64748b;
+  --dim: #1e293b;
+  --border: rgba(59,130,246,0.15);
+  --border2: rgba(59,130,246,0.3);
+  --font: 'Space Grotesk', sans-serif;
+  --mono: 'Space Mono', monospace;
+  --scan: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,212,255,0.015) 2px, rgba(0,212,255,0.015) 4px);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--dark); color: var(--light); line-height: 1.6; overflow-x: hidden; }
+body::after { content:''; position:fixed; inset:0; z-index:999; background:var(--scan); pointer-events:none; opacity:0.4; }
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-thumb { background:var(--electric); }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 3rem; height:60px;
+  background:rgba(3,7,18,0.9); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand { display:flex; align-items:center; gap:0.75rem; font-family:var(--mono); font-size:0.82rem; color:var(--electric); text-decoration:none; letter-spacing:0.06em; }
+.nav-brand-box { width:28px; height:28px; background:var(--electric); display:flex; align-items:center; justify-content:center; font-size:0.65rem; font-weight:700; color:var(--dark); border-radius:4px; }
+.nav-links { display:flex; gap:0.25rem; list-style:none; }
+.nav-links a { font-family:var(--mono); font-size:0.72rem; color:var(--muted); text-decoration:none; padding:0.4rem 0.9rem; border-radius:4px; letter-spacing:0.06em; text-transform:uppercase; transition:color 0.2s, background 0.2s; }
+.nav-links a:hover { color:var(--electric); background:var(--electric3); }
+.nav-hire { font-family:var(--mono); font-size:0.72rem; font-weight:700; color:var(--dark); background:var(--electric); text-decoration:none; padding:0.5rem 1.2rem; border-radius:4px; letter-spacing:0.06em; box-shadow:0 0 20px rgba(0,212,255,0.4); transition:box-shadow 0.2s, transform 0.15s; }
+.nav-hire:hover { box-shadow:0 0 35px rgba(0,212,255,0.6); transform:translateY(-1px); }
+
+/* HERO */
+#hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+
+.hero-left { background:var(--dark2); padding:9rem 4rem 4rem; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; z-index:1; }
+.hero-left::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 0% 50%, rgba(0,212,255,0.08) 0%, transparent 70%); pointer-events:none; }
+.hero-left::after { content:''; position:absolute; top:0; right:0; bottom:0; width:1px; background:linear-gradient(180deg, transparent, var(--electric), transparent); opacity:0.5; }
+
+.sys-line { font-family:var(--mono); font-size:0.65rem; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:2rem; display:flex; align-items:center; gap:0.75rem; }
+.sys-line::before { content:''; display:inline-block; width:20px; height:1px; background:var(--electric); }
+.hero-name { font-size:clamp(2.8rem, 5vw, 4.2rem); font-weight:700; line-height:1.0; letter-spacing:-0.03em; margin-bottom:0.5rem; position:relative; z-index:1; }
+.hero-name .e { color:var(--electric); }
+.hero-name .dim-text { color:var(--muted); font-weight:300; }
+.hero-tagline { font-family:var(--mono); font-size:0.78rem; color:var(--electric); letter-spacing:0.1em; margin-bottom:1.75rem; position:relative; z-index:1; }
+.hero-tagline::before { content:'> '; }
+.hero-desc { font-size:0.95rem; font-weight:300; color:var(--muted); line-height:1.85; max-width:400px; margin-bottom:2.5rem; position:relative; z-index:1; }
+.hero-desc strong { color:var(--light2); font-weight:500; }
+.hero-btns { display:flex; gap:0.75rem; flex-wrap:wrap; position:relative; z-index:1; }
+.btn-e { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--mono); font-size:0.75rem; font-weight:700; color:var(--dark); background:var(--electric); text-decoration:none; padding:0.75rem 1.5rem; border-radius:4px; letter-spacing:0.06em; box-shadow:0 0 20px rgba(0,212,255,0.35); transition:box-shadow 0.2s, transform 0.15s; }
+.btn-e:hover { box-shadow:0 0 35px rgba(0,212,255,0.6); transform:translateY(-2px); }
+.btn-outline { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--mono); font-size:0.75rem; color:var(--electric); background:transparent; text-decoration:none; padding:0.75rem 1.5rem; border-radius:4px; letter-spacing:0.06em; border:1px solid var(--border2); transition:background 0.2s; }
+.btn-outline:hover { background:var(--electric3); }
+
+.hero-right { background:#f0f4ff; padding:9rem 4rem 4rem; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }
+.hero-right::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 100% 50%, rgba(59,130,246,0.12) 0%, transparent 70%); }
+.hero-right::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(59,130,246,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.07) 1px, transparent 1px); background-size:40px 40px; }
+
+.hcard { position:relative; z-index:1; background:white; border:1px solid rgba(59,130,246,0.2); border-radius:16px; padding:2rem; box-shadow:0 8px 32px rgba(59,130,246,0.1); margin-bottom:1.25rem; }
+.hcard-top { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+.hcard-avatar { width:64px; height:64px; border-radius:12px; background:linear-gradient(135deg, #3b82f6, #00d4ff); display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:700; color:white; font-family:var(--mono); box-shadow:0 4px 16px rgba(59,130,246,0.3); }
+.hcard-name { font-size:1.1rem; font-weight:700; color:#0f172a; margin-bottom:0.15rem; }
+.hcard-sub { font-family:var(--mono); font-size:0.7rem; color:#64748b; }
+.hcard-divider { height:1px; background:#e2e8f0; margin-bottom:1.25rem; }
+.hcard-row { display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid #f1f5f9; font-size:0.82rem; }
+.hcard-row:last-of-type { border-bottom:none; }
+.hcard-key { font-family:var(--mono); font-size:0.68rem; color:#94a3b8; letter-spacing:0.08em; }
+.hcard-val { font-weight:500; color:#0f172a; font-size:0.8rem; }
+.hcard-val.green { color:#16a34a; }
+.hcard-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1.25rem; }
+.hctag { font-family:var(--mono); font-size:0.65rem; padding:0.25rem 0.65rem; border-radius:4px; background:#eff6ff; border:1px solid #bfdbfe; color:#3b82f6; }
+.hero-stats { position:relative; z-index:1; display:flex; gap:1.5rem; padding:1.25rem; background:white; border:1px solid rgba(59,130,246,0.15); border-radius:12px; box-shadow:0 4px 16px rgba(59,130,246,0.08); }
+.hs { text-align:center; flex:1; }
+.hs-n { font-family:var(--mono); font-size:1.4rem; font-weight:700; color:#3b82f6; display:block; line-height:1; margin-bottom:0.3rem; }
+.hs-l { font-size:0.68rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em; }
+
+/* SECTIONS */
+.sec { padding:6rem 3rem; position:relative; }
+.sec-dark { background:var(--dark); }
+.sec-dark2 { background:var(--dark2); }
+.sec-light { background:#f0f4ff; }
+.sec-inner { max-width:1100px; margin:0 auto; }
+.sec-head { margin-bottom:3rem; }
+.sec-sys { font-family:var(--mono); font-size:0.65rem; color:var(--electric); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.6rem; }
+.sec-sys::before { content:'//'; opacity:0.5; }
+.sec-title-dark { font-size:clamp(1.8rem, 3vw, 2.5rem); font-weight:700; letter-spacing:-0.03em; color:var(--light); line-height:1.1; }
+.sec-title-light { font-size:clamp(1.8rem, 3vw, 2.5rem); font-weight:700; letter-spacing:-0.03em; color:#0f172a; line-height:1.1; }
+.sec-title-dark .e, .sec-title-light .e { color:var(--electric); }
+
+/* RESUME */
+.resume-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.edu-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.75rem; margin-bottom:1.25rem; position:relative; overflow:hidden; transition:border-color 0.2s; }
+.edu-card:hover { border-color:var(--border2); }
+.edu-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg, var(--electric), var(--blue)); }
+.edu-title { font-weight:600; font-size:0.9rem; color:var(--light); margin-bottom:0.2rem; }
+.edu-org { font-family:var(--mono); font-size:0.72rem; color:var(--electric); margin-bottom:0.2rem; }
+.edu-date { font-family:var(--mono); font-size:0.68rem; color:var(--muted); margin-bottom:0.65rem; }
+.edu-desc { font-size:0.82rem; color:var(--muted); line-height:1.65; font-weight:300; }
+.block-label { font-family:var(--mono); font-size:0.65rem; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1.25rem; padding-bottom:0.6rem; border-bottom:1px solid var(--dim); }
+.qual-item { display:flex; gap:0.7rem; align-items:flex-start; font-size:0.84rem; color:var(--muted); line-height:1.5; padding:0.5rem 0; border-bottom:1px solid var(--dim); }
+.qual-item::before { content:'›'; color:var(--electric); font-size:1rem; flex-shrink:0; }
+.sg { margin-bottom:1.5rem; }
+.sg-name { font-family:var(--mono); font-size:0.63rem; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:0.6rem; }
+.tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.tag { font-family:var(--mono); font-size:0.72rem; background:var(--panel); border:1px solid var(--border); color:var(--muted); padding:0.28rem 0.75rem; border-radius:4px; transition:border-color 0.2s, color 0.2s; }
+.tag:hover { border-color:var(--electric); color:var(--electric); }
+.tag.te { border-color:rgba(0,212,255,0.3); color:var(--electric); background:var(--electric3); }
+.tag.tb { border-color:rgba(59,130,246,0.3); color:var(--blue2); background:rgba(59,130,246,0.08); }
+.tag.tg { border-color:rgba(74,222,128,0.3); color:#86efac; background:rgba(74,222,128,0.06); }
+
+/* PROJECTS */
+.proj-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+.proj-card { background:white; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.proj-card:hover { transform:translateY(-6px); border-color:#93c5fd; box-shadow:0 20px 48px rgba(59,130,246,0.12); }
+.proj-top-bar { height:4px; background:linear-gradient(90deg, var(--blue), var(--electric)); }
+.proj-body { padding:1.5rem; flex:1; display:flex; flex-direction:column; }
+.proj-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; }
+.proj-ico { font-family:var(--mono); font-size:0.68rem; color:var(--blue); background:#eff6ff; border:1px solid #bfdbfe; padding:0.22rem 0.6rem; border-radius:4px; }
+.proj-badge { font-family:var(--mono); font-size:0.62rem; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; padding:0.2rem 0.55rem; border-radius:4px; }
+.proj-cat { font-size:0.65rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#94a3b8; margin-bottom:0.25rem; }
+.proj-title { font-weight:700; font-size:0.92rem; color:#0f172a; margin-bottom:0.55rem; line-height:1.3; }
+.proj-desc { font-size:0.8rem; color:#64748b; line-height:1.65; flex:1; margin-bottom:0.85rem; }
+.proj-techs { display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:0.85rem; }
+.ptag { font-family:var(--mono); font-size:0.62rem; background:#f1f5f9; color:#64748b; border:1px solid #e2e8f0; padding:0.15rem 0.45rem; border-radius:3px; }
+.proj-link { font-family:var(--mono); font-size:0.72rem; font-weight:700; color:var(--blue); text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem; align-self:flex-start; transition:gap 0.2s, color 0.2s; }
+.proj-link:hover { gap:0.55rem; color:#1d4ed8; }
+
+/* ACHIEVEMENTS */
+.ach-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
+.ach-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.75rem; position:relative; overflow:hidden; transition:border-color 0.2s, transform 0.2s; }
+.ach-card:hover { border-color:var(--border2); transform:translateY(-4px); }
+.ach-card::after { content:''; position:absolute; bottom:0; right:0; width:80px; height:80px; background:radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%); }
+.ach-num { font-family:var(--mono); font-size:0.65rem; color:var(--electric); background:var(--electric3); border:1px solid rgba(0,212,255,0.2); padding:0.2rem 0.6rem; border-radius:4px; display:inline-block; margin-bottom:1rem; letter-spacing:0.1em; }
+.ach-title { font-weight:600; font-size:0.9rem; color:var(--light); margin-bottom:0.2rem; line-height:1.3; }
+.ach-org { font-family:var(--mono); font-size:0.7rem; color:var(--electric); margin-bottom:0.6rem; }
+.ach-desc { font-size:0.8rem; color:var(--muted); line-height:1.6; font-weight:300; }
+.ach-link { display:inline-flex; align-items:center; gap:0.3rem; font-family:var(--mono); font-size:0.68rem; color:var(--electric); text-decoration:none; margin-top:0.75rem; opacity:0.8; transition:opacity 0.2s, gap 0.2s; }
+.ach-link:hover { opacity:1; gap:0.5rem; }
+
+/* CONTACT */
+#contact { display:grid; grid-template-columns:1fr 1fr; min-height:60vh; }
+.contact-dark { background:var(--dark2); padding:6rem 4rem; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; border-top:1px solid var(--border); }
+.contact-dark::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 0% 50%, rgba(0,212,255,0.06) 0%, transparent 70%); pointer-events:none; }
+.contact-heading { font-size:clamp(2rem, 4vw, 3.2rem); font-weight:700; letter-spacing:-0.04em; line-height:1.05; margin-bottom:1.5rem; }
+.contact-heading .e { color:var(--electric); }
+.contact-info { display:flex; flex-direction:column; gap:0.75rem; }
+.ci { display:flex; align-items:center; gap:1rem; font-family:var(--mono); font-size:0.78rem; color:var(--muted); }
+.ci-k { color:var(--electric); min-width:75px; letter-spacing:0.06em; }
+.ci a { color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.ci a:hover { color:var(--electric); }
+.contact-light { background:#f0f4ff; padding:6rem 4rem; display:flex; flex-direction:column; justify-content:center; gap:1.25rem; border-top:1px solid #e2e8f0; }
+.cc { background:white; border:1px solid #e2e8f0; border-radius:12px; padding:1.5rem; display:flex; align-items:center; justify-content:space-between; text-decoration:none; transition:border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+.cc:hover { border-color:#93c5fd; box-shadow:0 8px 24px rgba(59,130,246,0.1); transform:translateX(5px); }
+.cc-title { font-weight:600; font-size:0.9rem; color:#0f172a; margin-bottom:0.15rem; }
+.cc-sub { font-family:var(--mono); font-size:0.68rem; color:#94a3b8; }
+.cc-arrow { font-size:1.2rem; color:var(--blue); }
+
+/* FOOTER */
+footer { background:var(--dark); border-top:1px solid var(--border); padding:1.25rem 3rem; display:flex; justify-content:space-between; align-items:center; }
+.fl { font-family:var(--mono); font-size:0.7rem; color:var(--electric); }
+.fr { font-size:0.7rem; color:var(--muted); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideRight { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
+.hero-left > * { animation:slideRight 0.6s ease both; }
+.hero-left > *:nth-child(1) { animation-delay:0.1s; }
+.hero-left > *:nth-child(2) { animation-delay:0.2s; }
+.hero-left > *:nth-child(3) { animation-delay:0.3s; }
+.hero-left > *:nth-child(4) { animation-delay:0.4s; }
+.hero-left > *:nth-child(5) { animation-delay:0.5s; }
+.hero-right > * { animation:fadeUp 0.6s 0.4s ease both; }
+
+.pulse-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; display:inline-block; box-shadow:0 0 8px #22c55e; animation:pulse 2s infinite; margin-right:0.4rem; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 8px #22c55e} 50%{opacity:0.4;box-shadow:0 0 3px #22c55e} }
+
+@media(max-width:960px){
+  nav { padding:0 1.5rem; }
+  .nav-links { display:none; }
+  #hero { grid-template-columns:1fr; }
+  .hero-left { padding:8rem 2rem 3rem; }
+  .hero-right { padding:3rem 2rem; }
+  .sec { padding:4rem 1.5rem; }
+  .resume-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .proj-grid { grid-template-columns:1fr 1fr; }
+  .ach-grid { grid-template-columns:1fr; }
+  #contact { grid-template-columns:1fr; }
+  .contact-dark, .contact-light { padding:4rem 2rem; }
+  footer { padding:1.25rem 1.5rem; flex-direction:column; gap:0.5rem; text-align:center; }
+}
+@media(max-width:600px){ .proj-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-brand">
+    <div class="nav-brand-box">TS</div>
+    tanz.s
+  </a>
+  <ul class="nav-links">
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:tanzeems2400@gmail.com" class="nav-hire">HIRE_ME</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="sys-line">SYS // PORTFOLIO_INIT · V1.0</div>
+    <h1 class="hero-name">
+      <span class="dim-text">TANZEEM</span><br>
+      <span class="e">SHAIKH</span>
+    </h1>
+    <p class="hero-tagline">SOFTWARE_DEVELOPER · GEORGE_BROWN</p>
+    <p class="hero-desc">Building <strong>responsive, scalable applications</strong> with a user-first mindset. Skilled in JavaScript, Python, C#, and Java. Based in <strong>Pickering, ON</strong>. Graduating 2027.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-e">VIEW_PROJECTS →</a>
+      <a href="https://github.com/Tanzeem240" target="_blank" class="btn-outline">GITHUB ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hcard">
+      <div class="hcard-top">
+        <div class="hcard-avatar">TS</div>
+        <div>
+          <div class="hcard-name">Tanzeem Shaikh</div>
+          <div class="hcard-sub">tanzeems2400@gmail.com</div>
+        </div>
+      </div>
+      <div class="hcard-divider"></div>
+      <div class="hcard-row"><span class="hcard-key">LOCATION</span><span class="hcard-val">Pickering, ON</span></div>
+      <div class="hcard-row"><span class="hcard-key">SCHOOL</span><span class="hcard-val">George Brown College</span></div>
+      <div class="hcard-row"><span class="hcard-key">PROGRAM</span><span class="hcard-val">Comp. Programming &amp; Analysis</span></div>
+      <div class="hcard-row"><span class="hcard-key">DURATION</span><span class="hcard-val">2025 – 2027</span></div>
+      <div class="hcard-row"><span class="hcard-key">GITHUB</span><span class="hcard-val">Tanzeem240</span></div>
+      <div class="hcard-row">
+        <span class="hcard-key">STATUS</span>
+        <span class="hcard-val green"><span class="pulse-dot"></span>OPEN_TO_WORK</span>
+      </div>
+      <div class="hcard-tags">
+        <span class="hctag">JavaScript</span>
+        <span class="hctag">Python</span>
+        <span class="hctag">C#</span>
+        <span class="hctag">Java</span>
+        <span class="hctag">ASP.NET</span>
+        <span class="hctag">Bash</span>
+        <span class="hctag">Git</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-n">7</span><span class="hs-l">Repos</span></div>
+      <div class="hs"><span class="hs-n">5</span><span class="hs-l">Languages</span></div>
+      <div class="hs"><span class="hs-n">2027</span><span class="hs-l">Graduating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="sec sec-dark">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <p class="sec-sys">SECTION_02 · RESUME</p>
+      <h2 class="sec-title-dark">Education &amp; <span class="e">Skills</span></h2>
+    </div>
+    <div class="resume-grid">
+      <div>
+        <p class="block-label">Education</p>
+        <div class="edu-card">
+          <p class="edu-title">Computer Programming and Analysis – Advanced Diploma</p>
+          <p class="edu-org">George Brown College · Toronto, ON</p>
+          <p class="edu-date">2025 – EXPECTED_2027</p>
+          <p class="edu-desc">Focused on software development, web technologies, Python, C#, Java, databases, and programming logic. Completing real-world projects every semester.</p>
+        </div>
+        <p class="block-label" style="margin-top:2rem;">Qualifications</p>
+        <div class="qual-item">Strong foundation in web development using HTML5, CSS3, and JavaScript</div>
+        <div class="qual-item">Knowledge of HTTP, DOM, and responsive design principles</div>
+        <div class="qual-item">Experience with Git and GitHub for version control and collaboration</div>
+        <div class="qual-item">Ability to build responsive, user-friendly web applications</div>
+        <div class="qual-item">Strong analytical and problem-solving skills from academic projects</div>
+        <div class="qual-item">Effective communication and teamwork from group-based assignments</div>
+        <div class="qual-item">Quick learner who adapts to new technologies and frameworks</div>
+      </div>
+      <div>
+        <p class="block-label">Technical Skills</p>
+        <div class="sg">
+          <p class="sg-name">Languages</p>
+          <div class="tags">
+            <span class="tag te">JavaScript</span><span class="tag te">HTML5</span><span class="tag te">CSS3</span>
+            <span class="tag tb">Python</span><span class="tag tb">C#</span><span class="tag tb">Java</span>
+            <span class="tag">Bash</span>
+          </div>
+        </div>
+        <div class="sg">
+          <p class="sg-name">Frameworks &amp; Tools</p>
+          <div class="tags">
+            <span class="tag">ASP.NET MVC</span><span class="tag">Entity Framework</span>
+            <span class="tag">Git</span><span class="tag">GitHub</span>
+            <span class="tag">VS Code</span><span class="tag">Visual Studio</span>
+          </div>
+        </div>
+        <div class="sg">
+          <p class="sg-name">Concepts</p>
+          <div class="tags">
+            <span class="tag">DOM Manipulation</span><span class="tag">Responsive Design</span>
+            <span class="tag">Flexbox &amp; Grid</span><span class="tag">MVC Architecture</span>
+            <span class="tag">OOP</span><span class="tag">Form Validation</span>
+          </div>
+        </div>
+        <div class="sg">
+          <p class="sg-name">Basic Knowledge</p>
+          <div class="tags">
+            <span class="tag tg">Node.js</span><span class="tag tg">APIs</span><span class="tag tg">SQL / SQLite</span>
+          </div>
+        </div>
+        <div class="sg">
+          <p class="sg-name">Soft Skills</p>
+          <div class="tags">
+            <span class="tag">Debugging</span><span class="tag">Analytical Thinking</span>
+            <span class="tag">Team Collaboration</span><span class="tag">Time Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec sec-light">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <p class="sec-sys" style="color:var(--blue);">SECTION_03 · PROJECTS</p>
+      <h2 class="sec-title-light">Work <span class="e">Samples</span></h2>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-top-bar"></div>
+        <div class="proj-body">
+          <div class="proj-header"><span class="proj-ico">&lt;/&gt;</span><span class="proj-badge">C# · ASP.NET</span></div>
+          <p class="proj-cat">Full-Stack Web App</p>
+          <h3 class="proj-title">Hotel Housekeeping System</h3>
+          <p class="proj-desc">Full-stack ASP.NET MVC app with Entity Framework, Controllers, Models, Views, and DB migrations for managing hotel housekeeping operations.</p>
+          <div class="proj-techs"><span class="ptag">C#</span><span class="ptag">ASP.NET MVC</span><span class="ptag">Entity Framework</span><span class="ptag">HTML/CSS</span></div>
+          <a href="https://github.com/Tanzeem240/HotelHousekeepingSystem" target="_blank" class="proj-link">VIEW_ON_GITHUB →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top-bar"></div>
+        <div class="proj-body">
+          <div class="proj-header"><span class="proj-ico">&lt;/&gt;</span><span class="proj-badge">C# · OOP</span></div>
+          <p class="proj-cat">OOP · MVC</p>
+          <h3 class="proj-title">Web Application Development – COMP2139</h3>
+          <p class="proj-desc">C# ASP.NET project demonstrating OOP principles and MVC architecture from the advanced programming curriculum at George Brown College.</p>
+          <div class="proj-techs"><span class="ptag">C#</span><span class="ptag">ASP.NET</span><span class="ptag">OOP</span><span class="ptag">MVC</span></div>
+          <a href="https://github.com/Tanzeem240/COMP2139ASG1" target="_blank" class="proj-link">VIEW_ON_GITHUB →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top-bar"></div>
+        <div class="proj-body">
+          <div class="proj-header"><span class="proj-ico">&lt;/&gt;</span><span class="proj-badge">Python</span></div>
+          <p class="proj-cat">Data · Scripting</p>
+          <h3 class="proj-title">Scripting &amp; Database Programming – COMP2152</h3>
+          <p class="proj-desc">Full semester of Python labs — data handling, file I/O, CSV parsing, SQLite databases. 17 commits across 12 weeks of coursework.</p>
+          <div class="proj-techs"><span class="ptag">Python</span><span class="ptag">SQLite</span><span class="ptag">CSV</span><span class="ptag">File I/O</span></div>
+          <a href="https://github.com/Tanzeem240/comp2152_labs" target="_blank" class="proj-link">VIEW_ON_GITHUB →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top-bar"></div>
+        <div class="proj-body">
+          <div class="proj-header"><span class="proj-ico">&lt;/&gt;</span><span class="proj-badge">HTML · CSS · JS</span></div>
+          <p class="proj-cat">Web Development</p>
+          <h3 class="proj-title">Adventure Seekers Website</h3>
+          <p class="proj-desc">Responsive multi-page website with Flexbox and Grid layouts, interactive navigation, contact form, and email domain validation.</p>
+          <div class="proj-techs"><span class="ptag">HTML5</span><span class="ptag">CSS3</span><span class="ptag">JavaScript</span><span class="ptag">Flexbox</span></div>
+          <a href="https://github.com/Tanzeem240/comp1234" target="_blank" class="proj-link">VIEW_ON_GITHUB →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top-bar"></div>
+        <div class="proj-body">
+          <div class="proj-header"><span class="proj-ico">&lt;/&gt;</span><span class="proj-badge">JavaScript</span></div>
+          <p class="proj-cat">Algorithms · Logic</p>
+          <h3 class="proj-title">JavaScript Functions Project</h3>
+          <p class="proj-desc">Multiple JS functions using loops and conditional logic. Modular programming applied to solve computational problems. Thoroughly tested and debugged.</p>
+          <div class="proj-techs"><span class="ptag">JavaScript</span><span class="ptag">Modular Code</span><span class="ptag">Debugging</span></div>
+          <a href="https://github.com/s25gbc/assignment-4-Tanzeem240" target="_blank" class="proj-link">VIEW_ON_GITHUB →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top-bar"></div>
+        <div class="proj-body">
+          <div class="proj-header"><span class="proj-ico">&lt;/&gt;</span><span class="proj-badge">Bash</span></div>
+          <p class="proj-cat">Shell Scripting</p>
+          <h3 class="proj-title">Shell Scripting Project</h3>
+          <p class="proj-desc">Bash scripts analyzing hexagonal, square, and quadratic sequences using loops and conditionals in Git Bash for automation and problem solving.</p>
+          <div class="proj-techs"><span class="ptag">Bash</span><span class="ptag">Shell</span><span class="ptag">Git Bash</span><span class="ptag">Automation</span></div>
+          <a href="https://github.com/Tanzeem240" target="_blank" class="proj-link">VIEW_ON_GITHUB →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="sec sec-dark2">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <p class="sec-sys">SECTION_04 · ACHIEVEMENTS</p>
+      <h2 class="sec-title-dark">Accomplishments &amp; <span class="e">Recognition</span></h2>
+    </div>
+    <div class="ach-grid">
+
+      <div class="ach-card">
+        <span class="ach-num">ACH_01</span>
+        <p class="ach-title">Advanced Diploma – Computer Programming &amp; Analysis</p>
+        <p class="ach-org">George Brown College · 2025–2027</p>
+        <p class="ach-desc">Pursuing an advanced diploma focused on software development, web technologies, Python, C#, and Java. Completing hands-on projects every semester.</p>
+      </div>
+
+      <div class="ach-card">
+        <span class="ach-num">ACH_02</span>
+        <p class="ach-title">Full-Stack MVC Web Application</p>
+        <p class="ach-org">Hotel Housekeeping System · George Brown</p>
+        <p class="ach-desc">Built a complete C# ASP.NET MVC app with Entity Framework and database migrations — demonstrating advanced, production-level programming skills.</p>
+      </div>
+
+      <div class="ach-card">
+        <span class="ach-num">ACH_03</span>
+        <p class="ach-title">Active GitHub Portfolio – 7 Repositories</p>
+        <p class="ach-org">github.com/Tanzeem240 · Ongoing</p>
+        <p class="ach-desc">7 public repositories across JavaScript, Python, C#, Java, and Bash — consistent Git workflows and version control across every semester of study.</p>
+      </div>
+
+      <div class="ach-card">
+        <span class="ach-num">ACH_04</span>
+        <p class="ach-title">Computer Skills – CompTIA A+ &amp; ITF+ Prep</p>
+        <p class="ach-org">Udemy Certificate · Instructor: Imran Afzal · Sept 2025</p>
+        <p class="ach-desc">Completed a 13.5-hour course (179 lectures) covering hardware, networking, OS management, virtualization, cloud, security, Linux, Windows, DevOps, and AI fundamentals. Rated 4.6/5 by 9,100+ students.</p>
+        </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-dark">
+    <h2 class="contact-heading">Open to<br><span class="e">Opportunities.</span></h2>
+    <div class="contact-info">
+      <div class="ci"><span class="ci-k">LOCATION</span> Pickering, ON</div>
+      <div class="ci"><span class="ci-k">PHONE</span><a href="tel:4377078359">437-707-8359</a></div>
+      <div class="ci"><span class="ci-k">EMAIL</span><a href="mailto:tanzeems2400@gmail.com">tanzeems2400@gmail.com</a></div>
+      <div class="ci"><span class="ci-k">GITHUB</span><a href="https://github.com/Tanzeem240" target="_blank">Tanzeem240</a></div>
+    </div>
+  </div>
+  <div class="contact-light">
+    <a href="mailto:tanzeems2400@gmail.com" class="cc">
+      <div><p class="cc-title">Send an Email</p><p class="cc-sub">tanzeems2400@gmail.com</p></div>
+      <span class="cc-arrow">→</span>
+    </a>
+    <a href="https://github.com/Tanzeem240" target="_blank" class="cc">
+      <div><p class="cc-title">GitHub Profile</p><p class="cc-sub">github.com/Tanzeem240</p></div>
+      <span class="cc-arrow">↗</span>
+    </a>
+    <a href="tel:4377078359" class="cc">
+      <div><p class="cc-title">Call Me</p><p class="cc-sub">437-707-8359</p></div>
+      <span class="cc-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">SYS // TANZ.S · 2026</span>
+  <span class="fr">Computer Programming &amp; Analysis · George Brown College · Toronto, ON</span>
+</footer>
+
+</body>
+</html>
